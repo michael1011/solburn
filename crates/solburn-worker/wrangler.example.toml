@@ -1,0 +1,30 @@
+name = "solburn"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+# D1 (SQLite-compatible) database for the allocations table.
+# Run `wrangler d1 create solburn` once and paste the database_id below; then
+# `wrangler d1 migrations apply solburn --remote` to apply the schema.
+[[d1_databases]]
+binding = "DB"
+database_name = "solburn"
+database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+migrations_dir = "../solburn-daemon/migrations/sqlite"
+
+# Run the state-machine tick every minute (Cloudflare's minimum interval).
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+CIRCLE_API_BASE = "https://iris-api.circle.com"
+ABANDON_AFTER_SECS = "3600"
+
+# Secrets, set via `wrangler secret put <NAME>`:
+#   HOT_WALLET_KEYPAIR — Solana CLI JSON keypair (64-byte array)
+#   SOLANA_RPC_URL     — full RPC URL incl. any API key (e.g. Helius). Cloudflare
+#                        IPs are blocked by api.mainnet-beta.solana.com, so a
+#                        provider like Helius is required.

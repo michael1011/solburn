@@ -1,0 +1,49 @@
+[package]
+name = "solburn-daemon"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "solburn"
+path = "src/lib.rs"
+
+[[bin]]
+name = "solburn"
+path = "src/main.rs"
+
+[dependencies]
+solburn-core = { path = "../solburn-core" }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+axum = "0.8"
+borsh = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+hex = { workspace = true }
+reqwest = { version = "0.13", default-features = false, features = [
+    "rustls",
+    "json",
+] }
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "any",
+    "sqlite",
+    "postgres",
+    "macros",
+    "migrate",
+] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+solana-client = "3.1"
+solana-commitment-config = "3"
+solana-sdk = { workspace = true }
+solana-system-interface = { workspace = true }
+solana-transaction-status-client-types = "3"
+tokio = { version = "1", features = ["full"] }
+toml = "1"
+tracing = { workspace = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+libsecp256k1 = "0.7"
+tempfile = "3"

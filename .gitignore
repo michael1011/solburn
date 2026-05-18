@@ -1,0 +1,9 @@
+/target
+solburn.db
+solburn.toml
+hotwallet.json
+wrangler.toml
+.surfpool/
+.wrangler/
+node_modules/
+crates/solburn-worker/build/

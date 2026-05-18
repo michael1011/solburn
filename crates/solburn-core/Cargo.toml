@@ -1,0 +1,14 @@
+[package]
+name = "solburn-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+borsh = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+solana-sdk = { workspace = true }
+solana-system-interface = { workspace = true }
+tracing = { workspace = true }

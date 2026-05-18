@@ -1,0 +1,27 @@
+# Copy to solburn.toml and edit. The only required field is solana.hot_wallet_path.
+# Run: solburn --config path/to/solburn.toml (default: ./solburn.toml).
+
+[server]
+http_port = 8080
+
+[solana]
+# Solana JSON-RPC endpoint. Use https://api.devnet.solana.com for testing.
+rpc_url = "https://api.mainnet-beta.solana.com"
+
+# Path to the operator hot wallet keypair file (Solana CLI JSON array format).
+# This account fee-pays reclaim transactions (~5000 lamports each).
+# REQUIRED.
+hot_wallet_path = "./hotwallet.json"
+
+[circle]
+# Circle iris attestation API. Use https://iris-api-sandbox.circle.com for testing.
+api_base = "https://iris-api.circle.com"
+
+[storage]
+# Either a SQLite URL ("sqlite:path/to.db", "sqlite::memory:") or a
+# Postgres connection string ("postgres://user:pass@host:5432/dbname").
+database_url = "sqlite:solburn.db"
+
+[worker]
+poll_interval_secs = 30
+abandon_after_secs = 3600
